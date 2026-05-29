@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapitre 3 — Les Formulaires | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="../exercices/exercices.html">Exercices</a>
+        <a href="../revision/projets.html">Projets</a>
+        <a href="../revision/fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Chapitre 3</div>
+      <span class="eyebrow">📝 Chapitre 03 · Saisir & valider</span>
+      <h1 style="margin:14px 0">Les Formulaires (Forms)</h1>
+      <p class="lead muted" style="max-width:720px">Inscription, connexion, contact… les formulaires sont partout. Angular propose <strong>deux approches</strong> pour les construire et les valider. On va comprendre laquelle choisir, et surtout voir la validation <strong>en direct</strong>.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page">
+      <aside class="toc">
+        <h4>Sur cette page</h4>
+        <a href="#pourquoi">1. Pourquoi valider ?</a>
+        <a href="#deux">2. Les 2 approches</a>
+        <a href="#template">3. Template-driven</a>
+        <a href="#etats">4. Les états d'un champ</a>
+        <a href="#sim">5. Simulateur de validation</a>
+        <a href="#reactive">6. Reactive Forms</a>
+        <a href="#formbuilder">7. FormBuilder</a>
+        <a href="#erreurs">8. Erreurs fréquentes</a>
+        <a href="#examen">9. Astuces examen</a>
+        <a href="#resume">10. Mini-résumé</a>
+      </aside>
+
+      <main class="content">
+
+        <h2 id="pourquoi">1. Pourquoi valider un formulaire ?</h2>
+        <div class="callout analogy"><span class="ico">🛂</span><div><strong>Analogie :</strong> la validation, c'est le <strong>contrôle à l'aéroport</strong>. Avant de laisser passer les données (le voyageur), on vérifie que tout est en règle : champ rempli, email correct, mot de passe assez long. Pas de billet valide → pas d'embarquement (formulaire non soumis).</div></div>
+        <p>Un formulaire doit être <strong>valide</strong> avant d'être envoyé, pour garantir l'intégrité des données. Exemple : si un champ est obligatoire, on lui attache le validateur <code>required</code>.</p>
+
+        <h2 id="deux">2. Les deux approches</h2>
+        <div class="grid grid-2" style="margin:18px 0">
+          <div class="card"><h3>📄 Template-driven</h3><p class="muted">Le formulaire ET les validateurs sont écrits <strong>dans le HTML</strong> (le template).</p><p><span class="badge green">simple</span> <span class="badge blue">peu de code</span></p><p style="font-size:.9rem">👉 Idéal pour des formulaires <strong>simples</strong>.</p><p class="mono muted" style="font-size:.82rem">Module : FormsModule</p></div>
+          <div class="card"><h3>⚙️ Reactive (Model-driven)</h3><p class="muted">Le formulaire est construit <strong>dans la classe TypeScript</strong>, puis lié au template.</p><p><span class="badge amber">puissant</span> <span class="badge violet">plus de code</span></p><p style="font-size:.9rem">👉 Idéal pour des formulaires <strong>complexes</strong>.</p><p class="mono muted" style="font-size:.82rem">Module : ReactiveFormsModule</p></div>
+        </div>
+        <div class="callout tip"><span class="ico">🎯</span><div><strong>Comment choisir ?</strong> Formulaire court (contact, login) → template-driven. Formulaire avec logique, validation conditionnelle, champs dynamiques → reactive. En entreprise, on préfère souvent les <strong>reactive forms</strong> car ils sont testables et plus contrôlés.</div></div>
+
+        <h2 id="template">3. Approche Template-driven</h2>
+        <p>Tout se passe dans le HTML grâce à <code>ngModel</code> et aux directives de validation. Exemple : un formulaire « nom + email ».</p>
+        <div class="code-title">📄 user-form.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-user-form',
+  imports: [FormsModule, CommonModule],   // 👈 indispensable
+  templateUrl: './user-form.html',
+})
+export class UserForm {
+  user = { name: '', email: '' };
+
+  onSubmit(form: any) {
+    console.log('Formulaire envoyé !', form.value);
+  }
+}</code></pre>
+        </div>
+        <div class="code-title">📄 user-form.html</div>
+        <div class="code-block">
+<pre class="language-markup"><code>&lt;form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)"&gt;
+  &lt;label&gt;Nom :&lt;/label&gt;
+  &lt;input name="name" [(ngModel)]="user.name" required #nameField="ngModel"&gt;
+  &lt;div *ngIf="nameField.invalid &amp;&amp; (nameField.dirty || nameField.touched)"&gt;
+    Le nom est obligatoire.
+  &lt;/div&gt;
+
+  &lt;button type="submit" [disabled]="userForm.invalid"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <div class="code-explain">
+          <div class="line"><span class="ln">#userForm</span><span>variable de template = représente tout le formulaire et son état.</span></div>
+          <div class="line"><span class="ln">[(ngModel)]</span><span>lie le champ à <code>user.name</code> (two-way).</span></div>
+          <div class="line"><span class="ln">required</span><span>le validateur : champ obligatoire.</span></div>
+          <div class="line"><span class="ln">*ngIf</span><span>affiche l'erreur seulement si le champ est invalide ET visité/modifié.</span></div>
+          <div class="line"><span class="ln">[disabled]</span><span>le bouton est grisé tant que le formulaire est invalide.</span></div>
+        </div>
+
+        <h2 id="etats">4. Les états d'un champ (à connaître par cœur)</h2>
+        <p>Chaque champ a des « drapeaux » qui décrivent son état. C'est <strong>la</strong> notion d'examen.</p>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Propriété</th><th>Signification</th></tr></thead>
+          <tbody>
+            <tr><td><code>valid</code> / <code>invalid</code></td><td>Le champ respecte (ou non) ses validateurs.</td></tr>
+            <tr><td><code>touched</code> / <code>untouched</code></td><td><code>touched</code> = l'utilisateur a visité le champ puis l'a quitté (blur).</td></tr>
+            <tr><td><code>dirty</code> / <code>pristine</code></td><td><code>dirty</code> = la valeur a été modifiée. <code>pristine</code> = jamais touchée.</td></tr>
+            <tr><td><code>errors</code></td><td><code>null</code> = aucune erreur. Sinon un objet décrivant les erreurs.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout tip"><span class="ico">🧠</span><div><strong>Astuce mémoire :</strong> <code>touched</code> parle du <strong>focus</strong> (« je suis passé dessus »), <code>dirty</code> parle de la <strong>valeur</strong> (« j'ai écrit quelque chose »). On combine les deux pour n'afficher l'erreur qu'au bon moment, pas dès l'ouverture.</div></div>
+
+        <h2 id="sim">5. 🎮 Simulateur de validation</h2>
+        <p>Tape (ou efface) dans les champs, clique en dehors, et observe les drapeaux changer <strong>en temps réel</strong> — exactement comme Angular le fait.</p>
+
+        <div id="formsSim" class="sim">
+          <div class="sim-head"><span class="tag">Interactif</span><h4>Simulateur de Validation Angular</h4></div>
+          <div class="sim-body">
+            <div class="sim-split">
+              <div>
+                <div class="field">
+                  <label>Nom <span class="muted" style="font-weight:400">(required, minLength 3)</span></label>
+                  <input class="input" id="fName" placeholder="Ton nom…">
+                  <div class="field-msg"></div>
+                  <div class="state-chips"></div>
+                </div>
+                <div class="field">
+                  <label>Email <span class="muted" style="font-weight:400">(required, email)</span></label>
+                  <input class="input" id="fEmail" placeholder="toi@exemple.com">
+                  <div class="field-msg"></div>
+                  <div class="state-chips"></div>
+                </div>
+                <button class="btn btn-primary btn-block" id="fSubmit" disabled>Soumettre le formulaire</button>
+                <p class="muted" style="font-size:.82rem;margin-top:8px">Le bouton reste désactivé tant que le formulaire est <code>invalid</code>.</p>
+              </div>
+              <div>
+                <div class="callout info" style="margin-top:0"><span class="ico">👀</span><div><strong>Que se passe-t-il ?</strong> À chaque frappe, Angular relance les validateurs et met à jour <code>valid</code> et <code>dirty</code>. Au <em>blur</em> (clic en dehors), il passe <code>touched</code> à true. L'erreur n'apparaît que si le champ est invalide ET (touché ou modifié).</div></div>
+                <div id="formOut" class="hidden"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="reactive">6. Approche Reactive Forms</h2>
+        <p>Ici, on construit le formulaire <strong>dans la classe</strong> avec <code>FormGroup</code> et <code>FormControl</code>, puis on le branche au HTML.</p>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Classe</th><th>Représente</th></tr></thead>
+          <tbody>
+            <tr><td><code>FormControl</code></td><td><strong>Un seul</strong> champ (sa valeur + son état).</td></tr>
+            <tr><td><code>FormGroup</code></td><td>Un <strong>groupe</strong> de FormControl (le formulaire entier).</td></tr>
+            <tr><td><code>Validators</code></td><td>Les règles : <code>required</code>, <code>email</code>, <code>minLength</code>…</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout warn"><span class="ico">⚠️</span><div>Règle clé : si <strong>un seul</strong> FormControl est invalide, alors le <strong>FormGroup entier</strong> est invalide.</div></div>
+
+        <div class="code-title">📄 user-reactive-form.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Component } from '@angular/core';
+import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-user-reactive-form',
+  imports: [ReactiveFormsModule, CommonModule],
+  templateUrl: './user-reactive-form.html',
+})
+export class UserReactiveForm {
+  userForm = new FormGroup({
+    name:  new FormControl('', Validators.required),
+    email: new FormControl('', [Validators.required, Validators.email]),
+  });
+
+  onSubmit() {
+    if (this.userForm.valid) console.log(this.userForm.value);
+  }
+}</code></pre>
+        </div>
+        <div class="code-title">📄 user-reactive-form.html</div>
+        <div class="code-block">
+<pre class="language-markup"><code>&lt;form [formGroup]="userForm" (ngSubmit)="onSubmit()"&gt;
+  &lt;input formControlName="name"&gt;
+  &lt;div *ngIf="userForm.get('name')?.hasError('required')
+              &amp;&amp; userForm.get('name')?.touched"&gt;
+    Le nom est obligatoire.
+  &lt;/div&gt;
+
+  &lt;input formControlName="email"&gt;
+  &lt;button [disabled]="userForm.invalid"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+        <div class="code-explain">
+          <div class="line"><span class="ln">[formGroup]</span><span>lie l'objet <code>userForm</code> de la classe à la balise <code>&lt;form&gt;</code>.</span></div>
+          <div class="line"><span class="ln">formControlName</span><span>relie chaque input au FormControl du même nom.</span></div>
+          <div class="line"><span class="ln">.get('name')</span><span>récupère un FormControl pour tester son état (<code>hasError</code>, <code>touched</code>…).</span></div>
+        </div>
+
+        <h2 id="formbuilder">7. FormBuilder : écrire moins de code</h2>
+        <p><code>FormBuilder</code> est un <strong>assistant</strong> qui crée les FormGroup/FormControl plus rapidement, sans répéter <code>new FormControl(...)</code>.</p>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { FormBuilder, Validators } from '@angular/forms';
+
+export class InscriptionComponent {
+  constructor(private fb: FormBuilder) {}
+
+  userForm = this.fb.group({
+    username: ['', Validators.required],
+    email:    ['', [Validators.required, Validators.email]],
+    adresse:  this.fb.group({           // 👈 groupe imbriqué
+      ville: [''],
+      rue:   [''],
+    }),
+  });
+}</code></pre>
+        </div>
+        <div class="callout info"><span class="ico">💡</span><div>On peut <strong>imbriquer</strong> des FormGroup pour structurer un gros formulaire (ex: une section « adresse »). On lie le groupe imbriqué avec <code>formGroupName="adresse"</code> dans le HTML.</div></div>
+
+        <h2 id="erreurs">8. Erreurs fréquentes 🚑</h2>
+        <div class="acc"><div class="acc-head"><span>❌ Erreur affichée dès l'ouverture du formulaire</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Tu testes seulement <code>invalid</code>. Ajoute <code>&amp;&amp; (touched || dirty)</code> pour n'afficher l'erreur qu'après interaction.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ <code>formControlName</code> ne marche pas</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Vérifie : as-tu importé <code>ReactiveFormsModule</code> ? Le <code>&lt;form&gt;</code> a-t-il bien <code>[formGroup]="userForm"</code> ?</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ Je mélange les deux modules</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Template-driven → <code>FormsModule</code> (ngModel). Reactive → <code>ReactiveFormsModule</code> (formControlName). Ne confonds pas !</p></div></div></div>
+
+        <h2 id="examen">9. Astuces examen 🎓</h2>
+        <div class="callout exam"><span class="ico">📌</span><div><ul style="margin:0">
+          <li>2 approches : <strong>template-driven</strong> (FormsModule, ngModel) vs <strong>reactive</strong> (ReactiveFormsModule, FormGroup).</li>
+          <li><code>FormControl</code> = 1 champ ; <code>FormGroup</code> = collection ; 1 invalide → tout invalide.</li>
+          <li>États : <code>valid/invalid</code>, <code>touched/untouched</code>, <code>dirty/pristine</code>, <code>errors</code>.</li>
+          <li><code>touched</code> = focus quitté ; <code>dirty</code> = valeur modifiée.</li>
+          <li><code>[formGroup]</code> sur le form, <code>formControlName</code> sur chaque input.</li>
+          <li><code>FormBuilder</code> = raccourci pour créer les contrôles.</li>
+        </ul></div></div>
+
+        <h2 id="resume">10. Mini-résumé ✅</h2>
+        <div class="card">
+          <p>📝 Deux façons de faire un formulaire : <strong>template-driven</strong> (simple) et <strong>reactive</strong> (puissant).</p>
+          <p>🚦 Chaque champ a des états : valid, touched, dirty, errors.</p>
+          <p>🧩 Reactive = <code>FormGroup</code> + <code>FormControl</code> + <code>Validators</code> dans la classe.</p>
+          <p>🛠️ <code>FormBuilder</code> simplifie la création.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3 style="margin-bottom:10px">✍️ Mes notes</h3>
+          <textarea class="notes-area" data-note="ch03" placeholder="Note ici…"></textarea>
+          <div class="save-hint">Sauvegarde automatique</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="markRead" data-chapter="forms">✅ Marquer comme lu</button>
+          <a href="../qcm/qcm.html" class="btn btn-ghost">🎯 QCM</a>
+        </div>
+
+        <div class="chap-nav">
+          <a href="02-routing.html"><div class="dir">← Précédent</div><div class="ttl">Routing & Navigation</div></a>
+          <a href="04-pipes.html" class="next"><div class="dir">Suivant →</div><div class="ttl">Pipes & Transformations</div></a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Chapitre 3 — Formulaires</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/simulators.js"></script>
+</body>
+</html>

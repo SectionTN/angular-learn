@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapitre 2 — Routing & Navigation SPA | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="../exercices/exercices.html">Exercices</a>
+        <a href="../revision/projets.html">Projets</a>
+        <a href="../revision/fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Chapitre 2</div>
+      <span class="eyebrow">🧭 Chapitre 02 · Naviguer sans recharger</span>
+      <h1 style="margin:14px 0">Routing & Navigation SPA</h1>
+      <p class="lead muted" style="max-width:720px">Comment passer d'une « page » à une autre dans une application Angular ? Sans jamais recharger le navigateur. C'est le rôle du <strong>routeur</strong>. On va comprendre la magie derrière le <code>&lt;router-outlet&gt;</code> — et tu pourras la manipuler toi-même.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page">
+      <aside class="toc">
+        <h4>Sur cette page</h4>
+        <a href="#spa">1. SPA vs site classique</a>
+        <a href="#pieces">2. Les pièces du routeur</a>
+        <a href="#config">3. Configurer les routes</a>
+        <a href="#sim">4. Simulateur de Routing</a>
+        <a href="#params">5. Paramètres dynamiques</a>
+        <a href="#code">6. Navigation par code</a>
+        <a href="#erreurs">7. Erreurs fréquentes</a>
+        <a href="#examen">8. Astuces examen</a>
+        <a href="#resume">9. Mini-résumé</a>
+      </aside>
+
+      <main class="content">
+
+        <h2 id="spa">1. SPA vs site classique : la grande différence</h2>
+        <div class="callout analogy"><span class="ico">📖</span><div><strong>Analogie :</strong> un site classique, c'est comme un <strong>livre papier</strong> : pour changer de page, tu fermes et tu rouvres à la bonne page (le navigateur recharge tout). Une SPA, c'est une <strong>liseuse</strong> : seul le texte affiché change, l'appareil reste allumé. Plus rapide, plus fluide.</div></div>
+
+        <div class="grid grid-2" style="margin:20px 0">
+          <div class="card"><h3 style="color:var(--err)">🐌 Site classique</h3><ul><li>Chaque clic = requête au serveur</li><li>Toute la page HTML est rechargée</li><li>Écran blanc entre deux pages</li><li>Plus lent</li></ul></div>
+          <div class="card"><h3 style="color:var(--ok)">⚡ SPA (Angular)</h3><ul><li>Une seule page HTML chargée au début</li><li>Le routeur change juste le composant</li><li>Aucun rechargement, transition fluide</li><li>Sensation d'application native</li></ul></div>
+        </div>
+        <p><strong>SPA = Single Page Application.</strong> Une seule page, dont le contenu change dynamiquement. C'est LE concept à retenir.</p>
+
+        <h2 id="pieces">2. Les 3 pièces du routeur</h2>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Pièce</th><th>Rôle</th><th>Analogie</th></tr></thead>
+          <tbody>
+            <tr><td><code>routes</code></td><td>La table : quelle URL → quel composant</td><td>Le plan du métro 🗺️</td></tr>
+            <tr><td><code>routerLink</code></td><td>Un lien cliquable qui navigue sans recharger</td><td>Le bouton d'ascenseur 🛗</td></tr>
+            <tr><td><code>&lt;router-outlet&gt;</code></td><td>L'emplacement où s'affiche le composant actif</td><td>L'écran de télé 📺</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="config">3. Configurer les routes</h2>
+        <p>On associe chaque chemin (URL) à un composant dans un tableau <code>routes</code>.</p>
+        <div class="code-title">📄 app.routes.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '',         component: AccueilComponent },   // page d'accueil
+  { path: 'produits', component: ProduitsComponent },
+  { path: 'contact',  component: ContactComponent },
+  { path: '**',       component: NotFoundComponent },   // 👈 404 : à mettre EN DERNIER
+];</code></pre>
+        </div>
+        <div class="code-explain">
+          <div class="line"><span class="ln">path:''</span><span>route par défaut, affichée au démarrage (URL racine).</span></div>
+          <div class="line"><span class="ln">path:'**'</span><span>le <strong>wildcard</strong> : capture toute URL inconnue → page 404. <strong>Toujours en dernier</strong>, sinon il avale tout !</span></div>
+        </div>
+
+        <p>Ensuite, dans le template, on place les liens et l'emplacement d'affichage :</p>
+        <div class="code-title">📄 app.component.html</div>
+        <div class="code-block">
+<pre class="language-markup"><code>&lt;nav&gt;
+  &lt;a routerLink=""         routerLinkActive="actif"&gt;Accueil&lt;/a&gt;
+  &lt;a routerLink="/produits" routerLinkActive="actif"&gt;Produits&lt;/a&gt;
+  &lt;a routerLink="/contact"  routerLinkActive="actif"&gt;Contact&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;router-outlet&gt;&lt;/router-outlet&gt;   &lt;!-- 👈 le composant actif s'affiche ICI --&gt;</code></pre>
+        </div>
+        <div class="callout warn"><span class="ico">⚠️</span><div>N'utilise <strong>jamais</strong> <code>href="/produits"</code> pour la navigation interne : ça rechargerait toute la page et tu perdrais tout l'intérêt de la SPA. Utilise <code>routerLink</code>.</div></div>
+
+        <h2 id="sim">4. 🎮 Simulateur de Routing</h2>
+        <p>Voilà le cœur du chapitre. Clique sur les liens et regarde : l'URL change, le composant dans le <code>router-outlet</code> change… mais la page <strong>ne se recharge jamais</strong>. Le compteur de « requêtes HTML au serveur » reste à <strong>0</strong> : tout se passe côté client.</p>
+
+        <div id="routingSim" class="sim">
+          <div class="sim-head"><span class="tag">Interactif</span><h4>Simulateur de Routing SPA</h4></div>
+          <div class="sim-body">
+            <div class="browser">
+              <div class="browser-bar">
+                <div class="dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+                <div class="url-bar">🔒 mon-app.com<span class="path">/accueil</span></div>
+              </div>
+              <div class="browser-links">
+                <span class="rlink active" data-path="/accueil">Accueil</span>
+                <span class="rlink" data-path="/produits">Produits</span>
+                <span class="rlink" data-path="/contact">Contact</span>
+              </div>
+              <div class="outlet">
+                <span class="outlet-tag">&lt;router-outlet&gt;</span>
+                <div class="route-view"></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:16px">
+              <div class="badge gray">🔄 Rechargements de page : <strong style="color:var(--ok);margin-left:4px" id="routeReqCount">0</strong></div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <span class="muted" style="font-size:.85rem">Paramètre dynamique :</span>
+                <input class="input" id="routeParam" style="width:90px" value="42" placeholder="id">
+                <button class="btn btn-ghost btn-sm" id="goParam">→ /produits/:id</button>
+              </div>
+            </div>
+            <p class="muted" style="font-size:.85rem;margin-top:12px">💡 Le compteur reste à 0 : Angular ne demande aucune nouvelle page HTML au serveur. Il détruit l'ancien composant et monte le nouveau, instantanément.</p>
+          </div>
+        </div>
+
+        <h2 id="params">5. Paramètres dynamiques</h2>
+        <p>Souvent l'URL contient une donnée variable : <code>/produit/42</code>, <code>/profil/karim</code>. On déclare ce paramètre avec <code>:</code> et on le lit avec <code>ActivatedRoute</code>.</p>
+        <div class="code-title">📄 app.routes.ts</div>
+        <div class="code-block"><pre class="language-typescript"><code>{ path: 'produit/:id', component: DetailProduitComponent }</code></pre></div>
+        <div class="code-title">📄 detail-produit.component.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { ActivatedRoute } from '@angular/router';
+
+export class DetailProduitComponent {
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit() {
+    const id = this.route.snapshot.paramMap.get('id');
+    console.log('Produit demandé :', id);   // ex: "42"
+  }
+}</code></pre>
+        </div>
+        <div class="callout info"><span class="ico">💡</span><div><code>ActivatedRoute</code> représente la route <strong>actuellement active</strong>. C'est lui qui connaît les paramètres de l'URL. On l'injecte dans le constructeur (injection de dépendances, voir chapitre 5).</div></div>
+
+        <h2 id="code">6. Naviguer par code (TypeScript)</h2>
+        <p>Parfois tu veux naviguer depuis la logique (après un clic « valider », par exemple), pas depuis un lien. On utilise alors le service <code>Router</code>.</p>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Router } from '@angular/router';
+
+export class PanierComponent {
+  constructor(private router: Router) {}
+
+  validerCommande() {
+    // ... logique ...
+    this.router.navigate(['/produits']);           // navigation simple
+    this.router.navigate(['/produit', 42]);        // avec paramètre → /produit/42
+  }
+}</code></pre>
+        </div>
+
+        <h2 id="erreurs">7. Erreurs fréquentes 🚑</h2>
+        <div class="acc"><div class="acc-head"><span>❌ La route <code>**</code> avale toutes les pages</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Tu l'as mise trop tôt dans le tableau. Le wildcard <code>**</code> doit être la <strong>dernière</strong> route.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ Le clic recharge toute la page</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Tu as utilisé <code>href</code> au lieu de <code>routerLink</code>. C'est l'erreur la plus fréquente.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ <code>router-outlet</code> n'affiche rien</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Vérifie que tu as bien fourni les routes (<code>provideRouter(routes)</code> ou <code>RouterModule.forRoot(routes)</code>) et importé <code>RouterOutlet</code>.</p></div></div></div>
+
+        <h2 id="examen">8. Astuces examen 🎓</h2>
+        <div class="callout exam"><span class="ico">📌</span><div><ul style="margin:0">
+          <li><strong>SPA</strong> = Single Page Application = une page, contenu dynamique.</li>
+          <li>3 pièces : <code>routes</code> (table), <code>routerLink</code> (lien), <code>router-outlet</code> (affichage).</li>
+          <li><code>**</code> = route 404, <strong>toujours en dernier</strong>.</li>
+          <li>Paramètre déclaré avec <code>:id</code>, lu avec <code>ActivatedRoute</code>.</li>
+          <li>Navigation par code = service <code>Router</code> + <code>.navigate([...])</code>.</li>
+          <li><code>routerLink</code> ≠ <code>href</code> (href recharge la page !).</li>
+        </ul></div></div>
+
+        <h2 id="resume">9. Mini-résumé ✅</h2>
+        <div class="card">
+          <p>🧭 Le routeur change le composant affiché <strong>sans recharger</strong> la page.</p>
+          <p>📺 <code>&lt;router-outlet&gt;</code> = l'écran où s'affiche la route active.</p>
+          <p>🔗 <code>routerLink</code> navigue ; <code>:id</code> + <code>ActivatedRoute</code> = paramètres.</p>
+          <p>⚙️ <code>this.router.navigate([...])</code> pour naviguer depuis le code.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3 style="margin-bottom:10px">✍️ Mes notes</h3>
+          <textarea class="notes-area" data-note="ch02" placeholder="Note ici…"></textarea>
+          <div class="save-hint">Sauvegarde automatique</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="markRead" data-chapter="routing">✅ Marquer comme lu</button>
+          <a href="../qcm/qcm.html" class="btn btn-ghost">🎯 QCM</a>
+        </div>
+
+        <div class="chap-nav">
+          <a href="01-composants.html"><div class="dir">← Précédent</div><div class="ttl">Composants & Data Binding</div></a>
+          <a href="03-forms.html" class="next"><div class="dir">Suivant →</div><div class="ttl">Formulaires</div></a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Chapitre 2 — Routing</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/simulators.js"></script>
+</body>
+</html>

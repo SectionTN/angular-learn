@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini-projets Angular | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="../chapters/01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="../exercices/exercices.html">Exercices</a>
+        <a href="projets.html">Projets</a>
+        <a href="fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Projets</div>
+      <span class="eyebrow">🚀 Construire pour de vrai</span>
+      <h1 style="margin:14px 0">Mini-projets Angular</h1>
+      <p class="lead muted" style="max-width:720px">7 projets concrets, du plus simple au plus complet. Pour chacun : l'architecture expliquée, les composants, et la logique frontend décortiquée humainement. Choisis-en un et code-le toi-même — c'est comme ça qu'on apprend vraiment.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:60px">
+
+    <div class="grid grid-3" style="margin-bottom:36px">
+      <a href="#p1" class="card card-hover"><div class="chap-icon">✅</div><h3 style="margin-top:10px">1. To-Do List</h3><p class="muted">Niveau ⭐ · composants + binding</p></a>
+      <a href="#p2" class="card card-hover"><div class="chap-icon">🎓</div><h3 style="margin-top:10px">2. Gestion étudiants</h3><p class="muted">Niveau ⭐⭐ · *ngFor + service</p></a>
+      <a href="#p3" class="card card-hover"><div class="chap-icon">📊</div><h3 style="margin-top:10px">3. Mini dashboard</h3><p class="muted">Niveau ⭐⭐ · routing + composants</p></a>
+      <a href="#p4" class="card card-hover"><div class="chap-icon">📦</div><h3 style="margin-top:10px">4. CRUD produits</h3><p class="muted">Niveau ⭐⭐⭐ · HttpClient + json-server</p></a>
+      <a href="#p5" class="card card-hover"><div class="chap-icon">📝</div><h3 style="margin-top:10px">5. Blog</h3><p class="muted">Niveau ⭐⭐⭐ · routing params + service</p></a>
+      <a href="#p6" class="card card-hover"><div class="chap-icon">🛒</div><h3 style="margin-top:10px">6. Mini e-commerce</h3><p class="muted">Niveau ⭐⭐⭐⭐ · panier partagé</p></a>
+    </div>
+
+    <!-- P1 -->
+    <h2 id="p1" style="margin:30px 0 10px">✅ Projet 1 — To-Do List</h2>
+    <div class="card">
+      <p><strong>But :</strong> ajouter des tâches, les cocher, les supprimer. Le « hello world » des apps front.</p>
+      <h3>Architecture</h3>
+      <div class="diagram"><pre class="mono" style="margin:0;color:var(--text-soft)">AppComponent
+ └── TodoListComponent   (liste + champ d'ajout)
+       └── *ngFor → une ligne par tâche</pre></div>
+      <h3>Logique clé</h3>
+      <div class="code-block"><pre class="language-typescript"><code>export class TodoListComponent {
+  taches: { texte: string; faite: boolean }[] = [];
+  nouvelle = '';
+
+  ajouter() {
+    if (this.nouvelle.trim()) {
+      this.taches.push({ texte: this.nouvelle, faite: false });
+      this.nouvelle = '';
+    }
+  }
+  basculer(t: any) { t.faite = !t.faite; }
+  supprimer(i: number) { this.taches.splice(i, 1); }
+}</code></pre></div>
+      <div class="code-block"><pre class="language-markup"><code>&lt;input [(ngModel)]="nouvelle" (keyup.enter)="ajouter()"&gt;
+&lt;button (click)="ajouter()"&gt;Ajouter&lt;/button&gt;
+&lt;ul&gt;
+  &lt;li *ngFor="let t of taches; let i = index" [ngClass]="{ faite: t.faite }"&gt;
+    &lt;span (click)="basculer(t)"&gt;{{ t.texte }}&lt;/span&gt;
+    &lt;button (click)="supprimer(i)"&gt;🗑️&lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+      <div class="callout tip"><span class="ico">💡</span><div>Concepts mobilisés : <code>[(ngModel)]</code>, <code>(click)</code>, <code>*ngFor</code> avec index, <code>[ngClass]</code>. Parfait pour réviser le chapitre 1.</div></div>
+    </div>
+
+    <!-- P2 -->
+    <h2 id="p2" style="margin:40px 0 10px">🎓 Projet 2 — Gestion des étudiants</h2>
+    <div class="card">
+      <p><strong>But :</strong> afficher une liste d'étudiants, ajouter, filtrer par nom. Les données viennent d'un <strong>service</strong>.</p>
+      <h3>Architecture</h3>
+      <div class="diagram"><pre class="mono" style="margin:0;color:var(--text-soft)">EtudiantService  (données + méthodes)
+        ▲ injection
+EtudiantListComponent  (affichage + recherche)
+ └── *ngFor → EtudiantCardComponent (@Input etudiant)</pre></div>
+      <h3>Le service</h3>
+      <div class="code-block"><pre class="language-typescript"><code>@Injectable({ providedIn: 'root' })
+export class EtudiantService {
+  private etudiants = [
+    { id: 1, nom: 'Sami', filiere: 'MDW' },
+    { id: 2, nom: 'Leila', filiere: 'RSI' },
+  ];
+  getAll() { return this.etudiants; }
+  ajouter(e: any) { this.etudiants.push(e); }
+}</code></pre></div>
+      <div class="callout info"><span class="ico">🧠</span><div>On sépare bien : le <strong>service</strong> détient les données, le <strong>composant</strong> les affiche. Un sous-composant <code>EtudiantCard</code> reçoit chaque étudiant via <code>@Input</code>.</div></div>
+    </div>
+
+    <!-- P3 -->
+    <h2 id="p3" style="margin:40px 0 10px">📊 Projet 3 — Mini dashboard</h2>
+    <div class="card">
+      <p><strong>But :</strong> une app à plusieurs pages (Accueil, Statistiques, Profil) navigables via le routeur.</p>
+      <h3>Architecture (routing)</h3>
+      <div class="diagram"><pre class="mono" style="margin:0;color:var(--text-soft)">routes:
+  ''        → AccueilComponent
+  'stats'   → StatsComponent
+  'profil'  → ProfilComponent
+  '**'      → NotFoundComponent
+
+AppComponent
+ ├── &lt;nav&gt; routerLink + routerLinkActive
+ └── &lt;router-outlet&gt;  ← la page active s'affiche ici</pre></div>
+      <div class="code-block"><pre class="language-markup"><code>&lt;nav&gt;
+  &lt;a routerLink=""      routerLinkActive="actif"&gt;Accueil&lt;/a&gt;
+  &lt;a routerLink="stats"  routerLinkActive="actif"&gt;Stats&lt;/a&gt;
+  &lt;a routerLink="profil" routerLinkActive="actif"&gt;Profil&lt;/a&gt;
+&lt;/nav&gt;
+&lt;router-outlet&gt;&lt;/router-outlet&gt;</code></pre></div>
+      <div class="callout tip"><span class="ico">💡</span><div>Révise le chapitre 2 avec ce projet. Bonus : ajoute un <a href="../chapters/04-pipes.html" style="color:var(--ng-red)">pipe</a> pour formater les chiffres du dashboard.</div></div>
+    </div>
+
+    <!-- P4 -->
+    <h2 id="p4" style="margin:40px 0 10px">📦 Projet 4 — CRUD produits (json-server)</h2>
+    <div class="card">
+      <p><strong>But :</strong> le projet type examen. Lister, ajouter, modifier, supprimer des produits via une vraie API REST (json-server).</p>
+      <h3>Architecture client/serveur</h3>
+      <div class="flow">
+        <div class="node"><span class="ic">🅰️</span>Composant</div>
+        <div class="wire"><div class="packet"></div></div>
+        <div class="node"><span class="ic">⚙️</span>ProduitService</div>
+        <div class="wire"><div class="packet"></div></div>
+        <div class="node"><span class="ic">🗄️</span>json-server</div>
+      </div>
+      <p>Le composant appelle le service, le service appelle l'API. Chaque couche a un rôle précis.</p>
+      <h3>Méthodes CRUD du service</h3>
+      <div class="code-block"><pre class="language-typescript"><code>getAll()        { return this.http.get(this.url); }            // GET
+add(p)          { return this.http.post(this.url, p); }        // POST
+update(id, p)   { return this.http.put(`${this.url}/${id}`, p); } // PUT
+remove(id)      { return this.http.delete(`${this.url}/${id}`); } // DELETE</code></pre></div>
+      <div class="callout exam"><span class="ico">📌</span><div>La solution complète et commentée est dans les <a href="../exercices/exercices.html" style="color:var(--ng-red);font-weight:700">exercices (n°14)</a>. C'est LE projet à maîtriser pour l'examen.</div></div>
+    </div>
+
+    <!-- P5 -->
+    <h2 id="p5" style="margin:40px 0 10px">📝 Projet 5 — Blog</h2>
+    <div class="card">
+      <p><strong>But :</strong> une liste d'articles, et une page détail par article via un paramètre de route <code>/article/:id</code>.</p>
+      <div class="diagram"><pre class="mono" style="margin:0;color:var(--text-soft)">routes:
+  ''            → ArticleListComponent
+  'article/:id' → ArticleDetailComponent
+
+ArticleDetail lit l'id via ActivatedRoute,
+puis demande l'article au ArticleService.</pre></div>
+      <div class="code-block"><pre class="language-typescript"><code>ngOnInit() {
+  const id = this.route.snapshot.paramMap.get('id');
+  this.article = this.articleService.getById(Number(id));
+}</code></pre></div>
+      <div class="callout info"><span class="ico">🔗</span><div>Combine routing (chapitre 2) + paramètres + service (chapitre 5). Liens vers le détail : <code>[routerLink]="['/article', a.id]"</code>.</div></div>
+    </div>
+
+    <!-- P6 -->
+    <h2 id="p6" style="margin:40px 0 10px">🛒 Projet 6 — Mini e-commerce</h2>
+    <div class="card">
+      <p><strong>But :</strong> une liste de produits et un <strong>panier partagé</strong> entre plusieurs composants (la liste ajoute, l'en-tête affiche le total).</p>
+      <h3>Le secret : un PanierService singleton</h3>
+      <div class="diagram"><pre class="mono" style="margin:0;color:var(--text-soft)">          PanierService (singleton)
+          ▲                      ▲
+ProduitListComponent      HeaderComponent
+  ajoute au panier          affiche le total
+        ↓ même instance ↓ → données partagées !</pre></div>
+      <div class="code-block"><pre class="language-typescript"><code>@Injectable({ providedIn: 'root' })
+export class PanierService {
+  articles: any[] = [];
+  ajouter(p: any) { this.articles.push(p); }
+  get total() { return this.articles.reduce((s, p) => s + p.prix, 0); }
+}</code></pre></div>
+      <div class="callout tip"><span class="ico">💡</span><div>C'est l'exemple parfait du <strong>singleton</strong> (chapitre 5) : deux composants non liés partagent le même panier parce qu'ils injectent la même instance.</div></div>
+    </div>
+
+    <!-- P7 -->
+    <h2 style="margin:40px 0 10px">🌦️ Projet 7 (bonus) — Consommer une API publique</h2>
+    <div class="card">
+      <p><strong>But :</strong> aller plus loin que json-server en appelant une vraie API externe (ex: météo, blagues, citations) avec <code>HttpClient</code>.</p>
+      <div class="code-block"><pre class="language-typescript"><code>this.http.get('https://api.exemple.com/data')
+  .subscribe(data => this.resultat = data);</code></pre></div>
+      <div class="callout info"><span class="ico">🌍</span><div>Même principe que le CRUD : un GET, un <code>subscribe</code>, et on affiche. La seule différence est l'URL. Tu maîtrises déjà tout ce qu'il faut !</div></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:36px"><span class="ico">🎯</span><div><strong>Conseil :</strong> ne te contente pas de lire. Choisis le projet 1 ou 4, ouvre un vrai projet Angular (<code>ng new</code>), et reconstruis-le de mémoire. C'est l'entraînement le plus efficace avant l'examen.</div></div>
+
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Mini-projets</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

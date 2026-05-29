@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercices & TP Angular | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="../chapters/01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="exercices.html">Exercices</a>
+        <a href="../revision/projets.html">Projets</a>
+        <a href="../revision/fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Exercices</div>
+      <span class="eyebrow">✍️ S'entraîner pour de vrai</span>
+      <h1 style="margin:14px 0">Exercices & mini-TP</h1>
+      <p class="lead muted" style="max-width:720px">La théorie c'est bien, la pratique c'est mieux. Chaque exercice a un énoncé, et une solution détaillée <strong>étape par étape</strong> à dévoiler quand tu veux. Essaie d'abord seul avant de regarder !</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:60px">
+
+    <div class="filters" id="exoFilters">
+      <span class="filter-chip active" data-level="all">Tous</span>
+      <span class="filter-chip" data-level="facile">🟢 Facile</span>
+      <span class="filter-chip" data-level="moyen">🟡 Moyen</span>
+      <span class="filter-chip" data-level="difficile">🔴 Difficile</span>
+      <span class="filter-chip" data-level="examen">🟣 Type examen</span>
+    </div>
+
+    <!-- ============ COMPOSANTS ============ -->
+    <h2 style="margin:30px 0 14px">🧩 Composants & Data Binding</h2>
+
+    <div class="exo" data-level="facile">
+      <div class="exo-head"><span class="badge level-facile">Facile</span><span class="exo-title">1. Afficher un message de bienvenue</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Crée un composant avec une propriété <code>nom = 'Sami'</code> et affiche « Bonjour Sami ! » dans le template, en utilisant l'interpolation.</p>
+        <span class="sol-toggle" data-target="sol1">👁️ Afficher la solution</span>
+        <div id="sol1" class="solution hidden">
+          <p><strong>Étape 1 :</strong> déclarer la propriété dans la classe.</p>
+          <div class="code-block"><pre class="language-typescript"><code>export class AccueilComponent {
+  nom = 'Sami';
+}</code></pre></div>
+          <p><strong>Étape 2 :</strong> l'afficher avec <code>{{ }}</code>.</p>
+          <div class="code-block"><pre class="language-markup"><code>&lt;h1&gt;Bonjour {{ nom }} !&lt;/h1&gt;</code></pre></div>
+          <p>💡 L'interpolation va chercher <code>nom</code> dans la classe et l'insère dans le HTML.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="facile">
+      <div class="exo-head"><span class="badge level-facile">Facile</span><span class="exo-title">2. Un compteur avec event binding</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Affiche un nombre <code>compteur</code> (départ 0) et un bouton « + ». À chaque clic, le compteur augmente de 1.</p>
+        <span class="sol-toggle" data-target="sol2">👁️ Afficher la solution</span>
+        <div id="sol2" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>export class CompteurComponent {
+  compteur = 0;
+  incrementer() { this.compteur++; }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;p&gt;Compteur : {{ compteur }}&lt;/p&gt;
+&lt;button (click)="incrementer()"&gt;+&lt;/button&gt;</code></pre></div>
+          <p>💡 <code>(click)</code> = event binding : le clic appelle la méthode <code>incrementer()</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="moyen">
+      <div class="exo-head"><span class="badge level-moyen">Moyen</span><span class="exo-title">3. Communication parent → enfant (@Input)</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Un composant <code>parent</code> a une propriété <code>titre = 'Mon blog'</code>. Passe-la à un composant <code>enfant</code> qui l'affiche dans un <code>&lt;h2&gt;</code>.</p>
+        <span class="sol-toggle" data-target="sol3">👁️ Afficher la solution</span>
+        <div id="sol3" class="solution hidden">
+          <p><strong>Enfant :</strong> déclarer une porte d'entrée.</p>
+          <div class="code-block"><pre class="language-typescript"><code>import { Component, Input } from '@angular/core';
+export class EnfantComponent {
+  @Input() titre = '';
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;h2&gt;{{ titre }}&lt;/h2&gt;</code></pre></div>
+          <p><strong>Parent :</strong> remplir la porte d'entrée.</p>
+          <div class="code-block"><pre class="language-markup"><code>&lt;app-enfant [titre]="titre"&gt;&lt;/app-enfant&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="difficile">
+      <div class="exo-head"><span class="badge level-difficile">Difficile</span><span class="exo-title">4. Enfant → parent (@Output) : système de vote</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Un composant <code>bouton-like</code> émet un évènement <code>liked</code> quand on clique. Le parent compte le total de likes reçus.</p>
+        <span class="sol-toggle" data-target="sol4">👁️ Afficher la solution</span>
+        <div id="sol4" class="solution hidden">
+          <p><strong>Enfant :</strong></p>
+          <div class="code-block"><pre class="language-typescript"><code>import { Component, Output, EventEmitter } from '@angular/core';
+export class BoutonLikeComponent {
+  @Output() liked = new EventEmitter&lt;void&gt;();
+  cliquer() { this.liked.emit(); }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;button (click)="cliquer()"&gt;👍 J'aime&lt;/button&gt;</code></pre></div>
+          <p><strong>Parent :</strong></p>
+          <div class="code-block"><pre class="language-typescript"><code>export class ParentComponent {
+  total = 0;
+  ajouterLike() { this.total++; }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;app-bouton-like (liked)="ajouterLike()"&gt;&lt;/app-bouton-like&gt;
+&lt;p&gt;Total : {{ total }} likes&lt;/p&gt;</code></pre></div>
+          <p>💡 L'enfant ne connaît pas le parent : il émet juste un signal. Le parent décide quoi en faire.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DIRECTIVES / ROUTING ============ -->
+    <h2 style="margin:40px 0 14px">🧭 Directives & Routing</h2>
+
+    <div class="exo" data-level="facile">
+      <div class="exo-head"><span class="badge level-facile">Facile</span><span class="exo-title">5. Liste de produits avec *ngFor</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Affiche une liste de produits <code>['Pomme', 'Banane', 'Cerise']</code> sous forme de <code>&lt;li&gt;</code>.</p>
+        <span class="sol-toggle" data-target="sol5">👁️ Afficher la solution</span>
+        <div id="sol5" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>fruits = ['Pomme', 'Banane', 'Cerise'];</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;ul&gt;
+  &lt;li *ngFor="let f of fruits"&gt;{{ f }}&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="moyen">
+      <div class="exo-head"><span class="badge level-moyen">Moyen</span><span class="exo-title">6. Affichage conditionnel (*ngIf)</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Affiche « Connecté ✅ » si <code>estConnecte</code> est vrai, sinon « Déconnecté ❌ ». Ajoute un bouton qui bascule l'état.</p>
+        <span class="sol-toggle" data-target="sol6">👁️ Afficher la solution</span>
+        <div id="sol6" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>estConnecte = false;
+basculer() { this.estConnecte = !this.estConnecte; }</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;p *ngIf="estConnecte"&gt;Connecté ✅&lt;/p&gt;
+&lt;p *ngIf="!estConnecte"&gt;Déconnecté ❌&lt;/p&gt;
+&lt;button (click)="basculer()"&gt;Basculer&lt;/button&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="moyen">
+      <div class="exo-head"><span class="badge level-moyen">Moyen</span><span class="exo-title">7. Configurer 3 routes + 404</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Crée les routes : <code>/</code> → Accueil, <code>/produits</code> → Produits, <code>/contact</code> → Contact, et une page 404 pour toute autre URL.</p>
+        <span class="sol-toggle" data-target="sol7">👁️ Afficher la solution</span>
+        <div id="sol7" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>export const routes: Routes = [
+  { path: '',         component: AccueilComponent },
+  { path: 'produits', component: ProduitsComponent },
+  { path: 'contact',  component: ContactComponent },
+  { path: '**',       component: NotFoundComponent },  // EN DERNIER
+];</code></pre></div>
+          <p>⚠️ La route <code>**</code> doit être la dernière, sinon elle capture tout.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="difficile">
+      <div class="exo-head"><span class="badge level-difficile">Difficile</span><span class="exo-title">8. Détail produit avec paramètre dynamique</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Crée une route <code>/produit/:id</code>. Dans le composant, récupère l'<code>id</code> et affiche-le.</p>
+        <span class="sol-toggle" data-target="sol8">👁️ Afficher la solution</span>
+        <div id="sol8" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>{ path: 'produit/:id', component: DetailComponent }</code></pre></div>
+          <div class="code-block"><pre class="language-typescript"><code>import { ActivatedRoute } from '@angular/router';
+export class DetailComponent {
+  id: string | null = null;
+  constructor(private route: ActivatedRoute) {}
+  ngOnInit() {
+    this.id = this.route.snapshot.paramMap.get('id');
+  }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;h2&gt;Produit n° {{ id }}&lt;/h2&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FORMS ============ -->
+    <h2 style="margin:40px 0 14px">📝 Formulaires</h2>
+
+    <div class="exo" data-level="moyen">
+      <div class="exo-head"><span class="badge level-moyen">Moyen</span><span class="exo-title">9. Formulaire template-driven validé</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Formulaire avec un champ « nom » obligatoire. Le bouton submit est désactivé tant que le formulaire est invalide, et un message d'erreur s'affiche.</p>
+        <span class="sol-toggle" data-target="sol9">👁️ Afficher la solution</span>
+        <div id="sol9" class="solution hidden">
+          <div class="code-block"><pre class="language-markup"><code>&lt;form #f="ngForm"&gt;
+  &lt;input name="nom" [(ngModel)]="nom" required #nomField="ngModel"&gt;
+  &lt;div *ngIf="nomField.invalid &amp;&amp; nomField.touched"&gt;
+    Le nom est obligatoire.
+  &lt;/div&gt;
+  &lt;button [disabled]="f.invalid"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+          <p>💡 Ne pas oublier d'importer <code>FormsModule</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="difficile">
+      <div class="exo-head"><span class="badge level-difficile">Difficile</span><span class="exo-title">10. Reactive Form : inscription (nom + email)</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Crée un FormGroup avec <code>name</code> (required) et <code>email</code> (required + email). Affiche les erreurs et logue les valeurs à la soumission.</p>
+        <span class="sol-toggle" data-target="sol10">👁️ Afficher la solution</span>
+        <div id="sol10" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+
+export class InscriptionComponent {
+  form = new FormGroup({
+    name:  new FormControl('', Validators.required),
+    email: new FormControl('', [Validators.required, Validators.email]),
+  });
+  onSubmit() {
+    if (this.form.valid) console.log(this.form.value);
+  }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;form [formGroup]="form" (ngSubmit)="onSubmit()"&gt;
+  &lt;input formControlName="name"&gt;
+  &lt;div *ngIf="form.get('name')?.hasError('required') &amp;&amp; form.get('name')?.touched"&gt;Nom requis.&lt;/div&gt;
+
+  &lt;input formControlName="email"&gt;
+  &lt;div *ngIf="form.get('email')?.hasError('email')"&gt;Email invalide.&lt;/div&gt;
+
+  &lt;button [disabled]="form.invalid"&gt;S'inscrire&lt;/button&gt;
+&lt;/form&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PIPES ============ -->
+    <h2 style="margin:40px 0 14px">🔧 Pipes</h2>
+
+    <div class="exo" data-level="facile">
+      <div class="exo-head"><span class="badge level-facile">Facile</span><span class="exo-title">11. Formater date + prix</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Affiche une date au format lisible et un prix en monnaie (TND).</p>
+        <span class="sol-toggle" data-target="sol11">👁️ Afficher la solution</span>
+        <div id="sol11" class="solution hidden">
+          <div class="code-block"><pre class="language-markup"><code>&lt;p&gt;{{ maDate | date:'mediumDate' }}&lt;/p&gt;
+&lt;p&gt;{{ prix | currency:'TND' }}&lt;/p&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="difficile">
+      <div class="exo-head"><span class="badge level-difficile">Difficile</span><span class="exo-title">12. Pipe custom : « tronquer » un texte</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Crée un pipe <code>tronquer</code> qui coupe un texte à N caractères et ajoute « … ». Ex: <code>{{ texte | tronquer:10 }}</code>.</p>
+        <span class="sol-toggle" data-target="sol12">👁️ Afficher la solution</span>
+        <div id="sol12" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({ name: 'tronquer' })
+export class TronquerPipe implements PipeTransform {
+  transform(value: string, limite: number = 20): string {
+    if (!value) return '';
+    return value.length &gt; limite ? value.slice(0, limite) + '…' : value;
+  }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;p&gt;{{ 'Angular est vraiment génial' | tronquer:10 }}&lt;/p&gt;
+&lt;!-- Affiche : "Angular es…" --&gt;</code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ SERVICES / CRUD ============ -->
+    <h2 style="margin:40px 0 14px">💉 Services & 🌐 CRUD</h2>
+
+    <div class="exo" data-level="moyen">
+      <div class="exo-head"><span class="badge level-moyen">Moyen</span><span class="exo-title">13. Service partagé + injection</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Crée un <code>PanierService</code> (singleton) avec une liste d'articles et une méthode <code>ajouter(article)</code>. Injecte-le dans un composant.</p>
+        <span class="sol-toggle" data-target="sol13">👁️ Afficher la solution</span>
+        <div id="sol13" class="solution hidden">
+          <div class="code-block"><pre class="language-typescript"><code>@Injectable({ providedIn: 'root' })
+export class PanierService {
+  articles: string[] = [];
+  ajouter(a: string) { this.articles.push(a); }
+}</code></pre></div>
+          <div class="code-block"><pre class="language-typescript"><code>export class BoutiqueComponent {
+  constructor(public panier: PanierService) {}
+}</code></pre></div>
+          <div class="code-block"><pre class="language-markup"><code>&lt;button (click)="panier.ajouter('Clavier')"&gt;Ajouter&lt;/button&gt;
+&lt;p&gt;{{ panier.articles.length }} article(s)&lt;/p&gt;</code></pre></div>
+          <p>💡 Grâce au singleton, tous les composants voient le même panier.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="examen">
+      <div class="exo-head"><span class="badge level-examen">Type examen</span><span class="exo-title">14. TP complet : CRUD produits avec json-server</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé (sujet type examen) :</strong> On dispose d'un <code>db.json</code> avec une collection <code>produits</code>. Réalise :</p>
+        <ol>
+          <li>Un service <code>ProduitService</code> avec les 4 méthodes CRUD (HttpClient).</li>
+          <li>Un composant qui affiche la liste (GET) et permet d'ajouter (POST) et supprimer (DELETE).</li>
+        </ol>
+        <span class="sol-toggle" data-target="sol14">👁️ Afficher la solution complète</span>
+        <div id="sol14" class="solution hidden">
+          <p><strong>1. db.json</strong></p>
+          <div class="code-block"><pre class="language-json"><code>{ "produits": [ { "id": 1, "nom": "Clavier", "prix": 120 } ] }</code></pre></div>
+          <p><strong>2. Service</strong></p>
+          <div class="code-block"><pre class="language-typescript"><code>@Injectable({ providedIn: 'root' })
+export class ProduitService {
+  url = 'http://localhost:3000/produits';
+  constructor(private http: HttpClient) {}
+  getAll() { return this.http.get&lt;any[]&gt;(this.url); }
+  add(p: any) { return this.http.post(this.url, p); }
+  remove(id: number) { return this.http.delete(`${this.url}/${id}`); }
+}</code></pre></div>
+          <p><strong>3. Composant</strong></p>
+          <div class="code-block"><pre class="language-typescript"><code>export class ListeProduitComponent implements OnInit {
+  produits: any[] = [];
+  nouveau = { nom: '', prix: 0 };
+  constructor(private service: ProduitService) {}
+
+  ngOnInit() { this.charger(); }
+
+  charger() {
+    this.service.getAll().subscribe(d =&gt; this.produits = d);
+  }
+  ajouter() {
+    this.service.add(this.nouveau).subscribe(() =&gt; this.charger());
+  }
+  supprimer(id: number) {
+    this.service.remove(id).subscribe(() =&gt; this.charger());
+  }
+}</code></pre></div>
+          <p><strong>4. Template</strong></p>
+          <div class="code-block"><pre class="language-markup"><code>&lt;input [(ngModel)]="nouveau.nom" placeholder="Nom"&gt;
+&lt;input [(ngModel)]="nouveau.prix" type="number"&gt;
+&lt;button (click)="ajouter()"&gt;Ajouter&lt;/button&gt;
+
+&lt;ul&gt;
+  &lt;li *ngFor="let p of produits"&gt;
+    {{ p.nom }} — {{ p.prix | currency:'TND' }}
+    &lt;button (click)="supprimer(p.id)"&gt;🗑️&lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+          <p>✅ Pense à : <code>provideHttpClient()</code>, <code>FormsModule</code> (ngModel), et lancer <code>json-server --watch db.json</code>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="exo" data-level="examen">
+      <div class="exo-head"><span class="badge level-examen">Type examen</span><span class="exo-title">15. Question de cours : différences clés</span><span class="chev" style="color:var(--ng-red)">›</span></div>
+      <div class="exo-body">
+        <p><strong>Énoncé :</strong> Explique en quelques lignes : (a) la différence entre <code>@Input</code> et <code>@Output</code>, (b) entre template-driven et reactive forms, (c) entre <code>GET</code> et <code>POST</code>.</p>
+        <span class="sol-toggle" data-target="sol15">👁️ Afficher la solution</span>
+        <div id="sol15" class="solution hidden">
+          <p><strong>(a)</strong> <code>@Input</code> = le parent envoie une donnée à l'enfant (descendant). <code>@Output</code> + EventEmitter = l'enfant renvoie une donnée/un évènement au parent (montant).</p>
+          <p><strong>(b)</strong> Template-driven : formulaire défini dans le HTML (ngModel, FormsModule), simple. Reactive : formulaire défini dans la classe TS (FormGroup/FormControl, ReactiveFormsModule), puissant et testable.</p>
+          <p><strong>(c)</strong> <code>GET</code> récupère des données sans rien modifier. <code>POST</code> envoie des données pour créer une nouvelle ressource sur le serveur.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout tip" style="margin-top:40px"><span class="ico">🎯</span><div>Tu as fini les exercices ? Enchaîne avec les <a href="../qcm/qcm.html" style="color:var(--ng-red);font-weight:700">QCM chronométrés</a> pour te mettre en conditions d'examen, ou attaque un <a href="../revision/projets.html" style="color:var(--ng-red);font-weight:700">mini-projet complet</a>.</div></div>
+
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Exercices & TP</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+  /* Filtres par niveau */
+  document.addEventListener('DOMContentLoaded', function () {
+    var chips = document.querySelectorAll('#exoFilters .filter-chip');
+    var exos = document.querySelectorAll('.exo');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        var lvl = chip.dataset.level;
+        exos.forEach(function (e) {
+          e.style.display = (lvl === 'all' || e.dataset.level === lvl) ? '' : 'none';
+        });
+      });
+    });
+  });
+  </script>
+</body>
+</html>

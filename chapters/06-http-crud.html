@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapitre 6 — HTTP, JSON-server & CRUD | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="../exercices/exercices.html">Exercices</a>
+        <a href="../revision/projets.html">Projets</a>
+        <a href="../revision/fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Chapitre 6</div>
+      <span class="eyebrow">🌐 Chapitre 06 · Dialoguer avec un serveur</span>
+      <h1 style="margin:14px 0">HTTP, JSON-server & CRUD</h1>
+      <p class="lead muted" style="max-width:720px">Une vraie application a besoin de données venant d'un serveur. On va voir comment Angular communique avec une <strong>API REST</strong> via <code>HttpClient</code>, comment monter un faux backend en 30 secondes avec <strong>json-server</strong>, et réaliser un <strong>CRUD</strong> complet — que tu pourras manipuler.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page">
+      <aside class="toc">
+        <h4>Sur cette page</h4>
+        <a href="#rest">1. API REST, c'est quoi ?</a>
+        <a href="#methods">2. Les méthodes HTTP</a>
+        <a href="#jsonserver">3. json-server</a>
+        <a href="#flow">4. Front ↔ Back</a>
+        <a href="#httpclient">5. HttpClient en pratique</a>
+        <a href="#sim">6. Simulation CRUD</a>
+        <a href="#erreurs">7. Erreurs fréquentes</a>
+        <a href="#examen">8. Astuces examen</a>
+        <a href="#resume">9. Mini-résumé</a>
+      </aside>
+
+      <main class="content">
+
+        <h2 id="rest">1. API REST, c'est quoi ?</h2>
+        <div class="callout analogy"><span class="ico">🍔</span><div><strong>Analogie :</strong> une API REST, c'est le <strong>comptoir d'un fast-food</strong>. Toi (le frontend) tu passes commande selon des règles précises (« je veux la ressource <em>produits</em> »), la cuisine (le backend) prépare et te rend les données. Tu n'as pas besoin de savoir comment c'est cuisiné : tu connais juste le menu (les URLs) et les actions possibles.</div></div>
+        <p><strong>REST</strong> = <em>Representational State Transfer</em>. C'est un style d'architecture pour concevoir des services web, basé sur des <strong>ressources</strong> (produits, utilisateurs…) qu'on manipule via HTTP. Les données s'échangent généralement en <strong>JSON</strong>.</p>
+        <p>Un Web Service fournit des données <strong>brutes</strong> (JSON), destinées à être consommées par des applications — contrairement à un site web classique qui renvoie du HTML lisible directement.</p>
+
+        <h2 id="methods">2. Les 4 méthodes HTTP = le CRUD</h2>
+        <p>REST impose d'exprimer son intention via la <strong>méthode HTTP</strong>. Ces 4 méthodes correspondent exactement aux 4 opérations du <strong>CRUD</strong>.</p>
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>CRUD</th><th>Méthode</th><th>Rôle</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><strong>C</strong>reate</td><td><span class="http-method m-post">POST</span></td><td>Créer une ressource</td><td><code>POST /produits</code></td></tr>
+            <tr><td><strong>R</strong>ead</td><td><span class="http-method m-get">GET</span></td><td>Lire / récupérer</td><td><code>GET /produits</code></td></tr>
+            <tr><td><strong>U</strong>pdate</td><td><span class="http-method m-put">PUT</span></td><td>Modifier</td><td><code>PUT /produits/3</code></td></tr>
+            <tr><td><strong>D</strong>elete</td><td><span class="http-method m-delete">DELETE</span></td><td>Supprimer</td><td><code>DELETE /produits/3</code></td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout tip"><span class="ico">🧠</span><div>Retiens : <strong>GET</strong> = je lis, <strong>POST</strong> = je crée, <strong>PUT</strong> = je modifie, <strong>DELETE</strong> = je supprime. L'URL pointe la ressource (<code>/produits/3</code> = le produit n°3).</div></div>
+
+        <h2 id="jsonserver">3. json-server : un faux backend en 30 secondes</h2>
+        <p>Pas besoin de coder un vrai serveur pour s'entraîner. <strong>json-server</strong> transforme un simple fichier <code>db.json</code> en une vraie API REST.</p>
+        <p><strong>Étape 1 — installer :</strong></p>
+        <div class="code-block"><pre class="language-bash"><code>npm install -g json-server</code></pre></div>
+        <p><strong>Étape 2 — créer <code>db.json</code> :</strong></p>
+        <div class="code-block">
+<pre class="language-json"><code>{
+  "produits": [
+    { "id": 1, "nom": "Clavier", "prix": 120 },
+    { "id": 2, "nom": "Souris",  "prix": 45 }
+  ]
+}</code></pre>
+        </div>
+        <p><strong>Étape 3 — démarrer :</strong></p>
+        <div class="code-block"><pre class="language-bash"><code>json-server --watch db.json
+# 🚀 API dispo sur http://localhost:3000/produits</code></pre></div>
+        <div class="callout info"><span class="ico">💡</span><div>json-server crée automatiquement toutes les routes REST (GET, POST, PUT, DELETE) à partir de ton <code>db.json</code>. Magique pour développer le frontend avant que le vrai backend soit prêt.</div></div>
+
+        <h2 id="flow">4. Comment Front et Back communiquent</h2>
+        <div class="flow">
+          <div class="node"><span class="ic">🅰️</span>Angular<br><span class="muted" style="font-size:.8rem">Frontend</span></div>
+          <div class="wire"><div class="packet"></div></div>
+          <div class="node"><span class="ic">🗄️</span>json-server<br><span class="muted" style="font-size:.8rem">API REST</span></div>
+        </div>
+        <p>Le frontend envoie une <strong>requête</strong> (ex: <code>GET /produits</code>). Le serveur répond avec les <strong>données JSON</strong>. Angular reçoit le JSON et l'affiche. Tout l'échange se fait en JSON.</p>
+
+        <h2 id="httpclient">5. HttpClient en pratique</h2>
+        <p>Angular fournit <code>HttpClient</code> pour faire les requêtes. On le place dans un <strong>service</strong> (rappel du chapitre 5 !).</p>
+        <p><strong>Étape 1 — fournir HttpClient</strong> (standalone : <code>provideHttpClient()</code> ; modules : importer <code>HttpClientModule</code>).</p>
+        <div class="code-title">📄 produit.service.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+@Injectable({ providedIn: 'root' })
+export class ProduitService {
+  private url = 'http://localhost:3000/produits';
+
+  constructor(private http: HttpClient) {}
+
+  getAll(): Observable&lt;any[]&gt; {
+    return this.http.get&lt;any[]&gt;(this.url);            // READ
+  }
+  add(produit: any): Observable&lt;any&gt; {
+    return this.http.post(this.url, produit);          // CREATE
+  }
+  update(id: number, produit: any): Observable&lt;any&gt; {
+    return this.http.put(`${this.url}/${id}`, produit); // UPDATE
+  }
+  remove(id: number): Observable&lt;any&gt; {
+    return this.http.delete(`${this.url}/${id}`);       // DELETE
+  }
+}</code></pre>
+        </div>
+        <div class="code-title">📄 liste-produit.component.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>export class ListeProduitComponent implements OnInit {
+  produits: any[] = [];
+
+  constructor(private produitService: ProduitService) {}
+
+  ngOnInit() {
+    this.produitService.getAll().subscribe(data =&gt; {
+      this.produits = data;   // 👈 affichage quand les données arrivent
+    });
+  }
+}</code></pre>
+        </div>
+        <div class="code-block"><pre class="language-markup"><code>&lt;ul&gt;
+  &lt;li *ngFor="let p of produits"&gt;{{ p.nom }} — {{ p.prix }} DT&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+        <div class="callout warn"><span class="ico">⚠️</span><div><code>http.get()</code> retourne un <strong>Observable</strong>. Sans <code>.subscribe()</code> (ou pipe <code>async</code>), la requête <strong>n'est jamais envoyée</strong>. C'est l'oubli n°1.</div></div>
+
+        <h2 id="sim">6. 🎮 Simulation CRUD</h2>
+        <p>Une mini-base de produits en mémoire (comme <code>db.json</code>). Clique sur les actions et regarde les requêtes HTTP partir, le flux s'animer, et la liste se mettre à jour.</p>
+
+        <div id="crudSim" class="sim">
+          <div class="sim-head"><span class="tag">Interactif</span><h4>Simulation CRUD Angular ↔ json-server</h4></div>
+          <div class="sim-body">
+            <div class="flow" id="crudFlow" style="margin-top:0;margin-bottom:20px">
+              <div class="node"><span class="ic">🅰️</span>Angular</div>
+              <div class="wire"><div class="packet"></div></div>
+              <div class="node"><span class="ic">🗄️</span>json-server</div>
+              <div class="wire back"><div class="packet"></div></div>
+              <div class="node"><span class="ic">📦</span>JSON</div>
+            </div>
+
+            <div class="sim-split">
+              <div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+                  <button class="btn btn-ghost btn-sm" id="crudGet"><span class="http-method m-get">GET</span> Charger</button>
+                </div>
+                <div class="field" style="margin-bottom:8px">
+                  <label>Nouveau produit</label>
+                  <input class="input" id="crudName" placeholder="Nom du produit" style="margin-bottom:8px">
+                  <div style="display:flex;gap:8px">
+                    <input class="input" id="crudPrice" type="number" placeholder="Prix (DT)" style="flex:1">
+                    <button class="btn btn-primary btn-sm" id="crudAdd"><span class="http-method m-post" style="background:rgba(255,255,255,.2);color:#fff">POST</span> Ajouter</button>
+                  </div>
+                </div>
+                <p class="muted" style="font-size:.8rem">✏️ = PUT (modifier le prix) · 🗑️ = DELETE (supprimer)</p>
+                <div class="crud-list" id="crudList" style="margin-top:8px"></div>
+              </div>
+              <div>
+                <label style="font-size:.85rem;font-weight:600;color:var(--text-soft)">Journal des requêtes HTTP</label>
+                <div class="req-log" id="reqLog" style="margin-top:6px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 id="erreurs">7. Erreurs fréquentes 🚑</h2>
+        <div class="acc"><div class="acc-head"><span>❌ Rien ne s'affiche / la requête ne part pas</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Tu as oublié <code>.subscribe()</code>. Un Observable HTTP est « froid » : il ne démarre qu'à l'abonnement.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ « No provider for HttpClient »</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Tu n'as pas fourni HttpClient. Ajoute <code>provideHttpClient()</code> (standalone) ou importe <code>HttpClientModule</code>.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ Erreur CORS / connexion refusée</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>json-server n'est pas démarré, ou l'URL/le port est faux. Vérifie <code>http://localhost:3000</code> et que <code>json-server --watch db.json</code> tourne.</p></div></div></div>
+
+        <h2 id="examen">8. Astuces examen 🎓</h2>
+        <div class="callout exam"><span class="ico">📌</span><div><ul style="margin:0">
+          <li>REST = ressources manipulées via HTTP, données en <strong>JSON</strong>.</li>
+          <li>CRUD ↔ HTTP : Create=<strong>POST</strong>, Read=<strong>GET</strong>, Update=<strong>PUT</strong>, Delete=<strong>DELETE</strong>.</li>
+          <li><strong>json-server</strong> : <code>npm i -g json-server</code> puis <code>json-server --watch db.json</code> (port 3000).</li>
+          <li><code>HttpClient</code> retourne des <strong>Observables</strong> → <code>.subscribe()</code> obligatoire.</li>
+          <li>Les appels HTTP vivent dans un <strong>service</strong>, pas dans le composant.</li>
+          <li>Fournir HttpClient : <code>provideHttpClient()</code> ou <code>HttpClientModule</code>.</li>
+        </ul></div></div>
+
+        <h2 id="resume">9. Mini-résumé ✅</h2>
+        <div class="card">
+          <p>🌐 REST : on manipule des ressources via HTTP, en JSON.</p>
+          <p>🔁 CRUD = POST / GET / PUT / DELETE.</p>
+          <p>🗄️ json-server = faux backend instantané depuis db.json.</p>
+          <p>📡 HttpClient (dans un service) + <code>.subscribe()</code> pour récupérer les données.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3 style="margin-bottom:10px">✍️ Mes notes</h3>
+          <textarea class="notes-area" data-note="ch06" placeholder="Note ici…"></textarea>
+          <div class="save-hint">Sauvegarde automatique</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="markRead" data-chapter="http">✅ Marquer comme lu</button>
+          <a href="../qcm/qcm.html" class="btn btn-ghost">🎯 QCM</a>
+        </div>
+
+        <div class="chap-nav">
+          <a href="05-services-di.html"><div class="dir">← Précédent</div><div class="ttl">Services & DI</div></a>
+          <a href="../revision/fiches.html" class="next"><div class="dir">Et maintenant →</div><div class="ttl">Fiches de révision</div></a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Chapitre 6 — HTTP & CRUD</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/simulators.js"></script>
+</body>
+</html>

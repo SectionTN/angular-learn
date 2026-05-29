@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiches de révision | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="../chapters/01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="../exercices/exercices.html">Exercices</a>
+        <a href="projets.html">Projets</a>
+        <a href="fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Fiches</div>
+      <span class="eyebrow">📋 Réviser vite et bien</span>
+      <h1 style="margin:14px 0">Fiches de révision</h1>
+      <p class="lead muted" style="max-width:720px">Tout l'essentiel condensé : syntaxes clés, commandes CLI, différences à connaître. Et tout en bas, la fiche <strong>« Dernière heure avant l'examen »</strong> à lire juste avant d'entrer en salle.</p>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:60px">
+
+    <!-- DERNIÈRE HEURE -->
+    <div class="card reveal in" style="background:linear-gradient(120deg, rgba(221,0,49,.16), rgba(139,92,246,.12));border:2px solid var(--ng-red);margin-bottom:36px">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span style="font-size:2rem">🚨</span>
+        <div><h2 style="margin:0">Fiche « Dernière Heure Avant l'Examen »</h2><p class="muted" style="margin:0">Si tu ne lis qu'une chose, c'est ça.</p></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:20px">
+        <div>
+          <h3 style="color:var(--ng-red)">⚡ Les 4 bindings</h3>
+          <div class="table-wrap"><table class="t"><tbody>
+            <tr><td><code>{{ x }}</code></td><td>interpolation (classe→vue)</td></tr>
+            <tr><td><code>[p]="x"</code></td><td>property (classe→vue)</td></tr>
+            <tr><td><code>(e)="f()"</code></td><td>event (vue→classe)</td></tr>
+            <tr><td><code>[(ngModel)]="x"</code></td><td>two-way (FormsModule!)</td></tr>
+          </tbody></table></div>
+          <h3 style="color:var(--ng-red);margin-top:18px">🧩 Parent/Enfant</h3>
+          <p><code>@Input</code> = parent→enfant ⬇️<br><code>@Output + EventEmitter</code> = enfant→parent ⬆️<br><code>$event</code> (avec @Output) = valeur de <code>emit()</code></p>
+        </div>
+        <div>
+          <h3 style="color:var(--ng-red)">🚦 États d'un champ</h3>
+          <p><code>touched</code> = focus quitté · <code>dirty</code> = valeur modifiée · <code>valid/invalid</code> · <code>errors</code> (null = OK)</p>
+          <h3 style="color:var(--ng-red);margin-top:18px">🔁 CRUD ↔ HTTP</h3>
+          <p>Create=<strong>POST</strong> · Read=<strong>GET</strong> · Update=<strong>PUT</strong> · Delete=<strong>DELETE</strong></p>
+          <h3 style="color:var(--ng-red);margin-top:18px">⚠️ Pièges classiques</h3>
+          <p>• <code>**</code> route 404 <strong>en dernier</strong><br>• <code>routerLink</code> ≠ <code>href</code><br>• HttpClient sans <code>subscribe()</code> = rien<br>• jamais <code>new Service()</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMANDES CLI -->
+    <h2 style="margin:10px 0 16px">⌨️ Commandes Angular CLI</h2>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+          <tbody>
+            <tr><td><code>ng new mon-app</code></td><td>Créer un projet</td></tr>
+            <tr><td><code>ng serve</code></td><td>Lancer en local (port 4200)</td></tr>
+            <tr><td><code>ng g c mon-composant</code></td><td>Générer un composant</td></tr>
+            <tr><td><code>ng g s services/produit</code></td><td>Générer un service</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div class="table-wrap"><table class="t">
+          <thead><tr><th>Commande</th><th>Effet</th></tr></thead>
+          <tbody>
+            <tr><td><code>ng g p mon-pipe</code></td><td>Générer un pipe</td></tr>
+            <tr><td><code>ng g d ma-directive</code></td><td>Générer une directive</td></tr>
+            <tr><td><code>ng build</code></td><td>Compiler pour la prod</td></tr>
+            <tr><td><code>json-server --watch db.json</code></td><td>Lancer le faux backend</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- FICHES PAR CHAPITRE -->
+    <h2 style="margin:36px 0 16px">📚 Fiches par chapitre</h2>
+
+    <div class="acc open">
+      <div class="acc-head"><span>🧩 Composants & Data Binding</span><span class="chev">›</span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul>
+          <li>Composant = HTML + CSS + TS, déclaré par <code>@Component({ selector, templateUrl, styleUrl })</code>.</li>
+          <li>4 bindings (voir fiche dernière heure).</li>
+          <li><code>@Input()</code> reçoit du parent · <code>@Output()</code> émet vers le parent.</li>
+          <li>Directives : <code>*ngIf</code> (condition), <code>*ngFor</code> (liste), <code>ngClass</code>, <code>ngStyle</code>.</li>
+          <li>Standalone : dépendances dans <code>imports: [...]</code>.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head"><span>🧭 Routing</span><span class="chev">›</span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul>
+          <li>SPA = une page, contenu dynamique, pas de rechargement.</li>
+          <li>3 pièces : <code>routes</code>, <code>routerLink</code>, <code>&lt;router-outlet&gt;</code>.</li>
+          <li>Paramètre : <code>path: 'produit/:id'</code> lu via <code>ActivatedRoute</code> (<code>paramMap.get('id')</code>).</li>
+          <li>Nav par code : <code>this.router.navigate(['/x'])</code>.</li>
+          <li><code>{ path: '**', component: NotFound }</code> en dernier.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head"><span>📝 Formulaires</span><span class="chev">›</span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul>
+          <li>Template-driven : <code>FormsModule</code>, <code>[(ngModel)]</code>, <code>#f="ngForm"</code>.</li>
+          <li>Reactive : <code>ReactiveFormsModule</code>, <code>FormGroup</code>, <code>FormControl</code>, <code>Validators</code>.</li>
+          <li>Liaison : <code>[formGroup]</code> sur form, <code>formControlName</code> sur input.</li>
+          <li>Validateurs : <code>required</code>, <code>email</code>, <code>minLength(n)</code>, combinables en tableau.</li>
+          <li><code>FormBuilder</code> = <code>this.fb.group({ ... })</code> pour aller plus vite.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head"><span>🔧 Pipes</span><span class="chev">›</span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul>
+          <li>Syntaxe : <code>{{ valeur | pipe:param }}</code> (param avec <code>:</code>).</li>
+          <li>Natifs : <code>date</code>, <code>uppercase</code>, <code>lowercase</code>, <code>currency</code>, <code>number</code>, <code>percent</code>.</li>
+          <li>Chaînage : <code>{{ d | date | uppercase }}</code> (gauche→droite).</li>
+          <li>Custom : <code>@Pipe({name})</code> + <code>implements PipeTransform</code> + <code>transform()</code>.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head"><span>💉 Services & DI</span><span class="chev">›</span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul>
+          <li><code>@Injectable({ providedIn: 'root' })</code> = singleton global.</li>
+          <li>Injection par le constructeur : <code>constructor(private s: MonService)</code>.</li>
+          <li>Jamais <code>new Service()</code> (casse le singleton).</li>
+          <li>Observable (RxJS) = flux async, lu via <code>.subscribe()</code> ou pipe <code>async</code>.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="acc">
+      <div class="acc-head"><span>🌐 HTTP / json-server / CRUD</span><span class="chev">›</span></div>
+      <div class="acc-body"><div class="acc-body-inner">
+        <ul>
+          <li>REST = ressources via HTTP, données JSON.</li>
+          <li>CRUD ↔ POST / GET / PUT / DELETE.</li>
+          <li>json-server : <code>npm i -g json-server</code> puis <code>json-server --watch db.json</code> (port 3000).</li>
+          <li><code>HttpClient</code> dans un service, retourne des Observables, <code>.subscribe()</code> obligatoire.</li>
+          <li>Fournir : <code>provideHttpClient()</code> ou <code>HttpClientModule</code>.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="callout exam" style="margin-top:30px"><span class="ico">🍀</span><div><strong>Bon courage !</strong> Relis la fiche « dernière heure », respire un coup, et fais confiance à tout ce que tu as révisé. Tu connais Angular maintenant. 💪</div></div>
+
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Fiches de révision</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+</body>
+</html>

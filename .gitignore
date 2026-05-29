@@ -1,0 +1,8 @@
+# Fichiers de cours (non publiés)
+*.pdf
+
+# Système
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapitre 5 — Services & Injection de dépendances | Angular Learn</title>
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html">Accueil</a>
+        <a href="01-composants.html">Chapitres</a>
+        <a href="../qcm/qcm.html">QCM</a>
+        <a href="../exercices/exercices.html">Exercices</a>
+        <a href="../revision/projets.html">Projets</a>
+        <a href="../revision/fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème">☀️</button>
+        <button class="icon-btn burger" id="burger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="crumb"><a href="../index.html">Accueil</a> › Chapitre 5</div>
+      <span class="eyebrow">💉 Chapitre 05 · Partager la logique</span>
+      <h1 style="margin:14px 0">Services & Injection de dépendances</h1>
+      <p class="lead muted" style="max-width:720px">Tes composants ne devraient pas tout faire eux-mêmes. La logique métier et les appels réseau vivent dans des <strong>services</strong>, qu'Angular distribue automatiquement aux composants par <strong>injection de dépendances</strong>. C'est le secret d'une app propre et maintenable.</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="page">
+      <aside class="toc">
+        <h4>Sur cette page</h4>
+        <a href="#pourquoi">1. Pourquoi des services ?</a>
+        <a href="#injectable">2. Créer un service</a>
+        <a href="#di">3. L'injection (DI)</a>
+        <a href="#viz">4. Visualisation DI</a>
+        <a href="#singleton">5. Le singleton</a>
+        <a href="#rxjs">6. Observables & RxJS</a>
+        <a href="#erreurs">7. Erreurs fréquentes</a>
+        <a href="#examen">8. Astuces examen</a>
+        <a href="#resume">9. Mini-résumé</a>
+      </aside>
+
+      <main class="content">
+
+        <h2 id="pourquoi">1. Pourquoi des services ?</h2>
+        <div class="callout analogy"><span class="ico">🍽️</span><div><strong>Analogie :</strong> au restaurant, le <strong>serveur</strong> (le composant) ne cuisine pas. Il prend la commande et la transmet à la <strong>cuisine</strong> (le service). La cuisine prépare le plat et le rend. Résultat : le serveur reste concentré sur le client, la cuisine sur la logique. Si plusieurs serveurs partagent la même cuisine, ils servent tous les mêmes plats.</div></div>
+        <p>Un <strong>service</strong> centralise une logique réutilisable : appels HTTP, calculs, stockage de données partagées. Avantages :</p>
+        <ul>
+          <li>♻️ <strong>Réutilisable</strong> par plusieurs composants.</li>
+          <li>🧼 Garde les composants <strong>légers</strong> (focalisés sur l'affichage).</li>
+          <li>🔗 Permet de <strong>partager des données</strong> entre composants non liés.</li>
+        </ul>
+
+        <h2 id="injectable">2. Créer un service</h2>
+        <p>On génère un service avec le CLI :</p>
+        <div class="code-block"><pre class="language-bash"><code>ng g s services/produit
+# crée produit.service.ts et produit.service.spec.ts</code></pre></div>
+        <div class="code-title">📄 produit.service.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',   // 👈 disponible dans toute l'app
+})
+export class ProduitService {
+  private produits = ['Clavier', 'Souris', 'Écran'];
+
+  getProduits() {
+    return this.produits;
+  }
+}</code></pre>
+        </div>
+        <div class="code-explain">
+          <div class="line"><span class="ln">@Injectable</span><span>marque la classe comme « injectable » : Angular peut la fournir aux composants.</span></div>
+          <div class="line"><span class="ln">providedIn:'root'</span><span>une <strong>seule instance</strong> (singleton) partagée dans toute l'application.</span></div>
+        </div>
+
+        <h2 id="di">3. L'injection de dépendances (DI)</h2>
+        <p>Pour utiliser le service dans un composant, on l'<strong>injecte dans le constructeur</strong>. Angular crée et fournit l'instance tout seul — tu n'écris jamais <code>new</code>.</p>
+        <div class="code-title">📄 liste-produit.component.ts</div>
+        <div class="code-block">
+<pre class="language-typescript"><code>import { Component } from '@angular/core';
+import { ProduitService } from '../services/produit.service';
+
+@Component({ selector: 'app-liste-produit', templateUrl: './liste-produit.component.html' })
+export class ListeProduitComponent {
+  produits: string[] = [];
+
+  constructor(private produitService: ProduitService) {}   // 👈 injection
+
+  ngOnInit() {
+    this.produits = this.produitService.getProduits();
+  }
+}</code></pre>
+        </div>
+        <div class="callout warn"><span class="ico">⚠️</span><div><strong>Ne fais JAMAIS</strong> <code>new ProduitService()</code> dans un composant ! Tu casserais le système de DI et tu perdrais le singleton (chaque composant aurait sa propre copie, sans données partagées). Laisse Angular injecter.</div></div>
+
+        <h2 id="viz">4. Visualisation de la DI</h2>
+        <p>Angular possède un « distributeur » (l'<em>injector</em>) qui détient une instance unique du service et la prête à qui la demande dans son constructeur.</p>
+        <div class="diagram center">
+          <svg viewBox="0 0 480 220" style="max-width:100%;height:auto">
+            <rect x="170" y="10" width="140" height="58" rx="12" fill="rgba(245,158,11,.14)" stroke="#f59e0b"/>
+            <text x="240" y="35" text-anchor="middle" fill="currentColor" font-weight="700" font-size="13">Injector Angular</text>
+            <text x="240" y="54" text-anchor="middle" fill="#aab3c5" font-size="11">1 instance de ProduitService</text>
+
+            <rect x="20" y="150" width="130" height="56" rx="12" fill="rgba(59,130,246,.12)" stroke="#3b82f6"/>
+            <text x="85" y="174" text-anchor="middle" fill="currentColor" font-weight="700" font-size="12">ListeComponent</text>
+            <text x="85" y="192" text-anchor="middle" fill="#aab3c5" font-size="10">constructor(s)</text>
+
+            <rect x="175" y="150" width="130" height="56" rx="12" fill="rgba(34,197,94,.12)" stroke="#22c55e"/>
+            <text x="240" y="174" text-anchor="middle" fill="currentColor" font-weight="700" font-size="12">PanierComponent</text>
+            <text x="240" y="192" text-anchor="middle" fill="#aab3c5" font-size="10">constructor(s)</text>
+
+            <rect x="330" y="150" width="130" height="56" rx="12" fill="rgba(139,92,246,.12)" stroke="#8b5cf6"/>
+            <text x="395" y="174" text-anchor="middle" fill="currentColor" font-weight="700" font-size="12">HeaderComponent</text>
+            <text x="395" y="192" text-anchor="middle" fill="#aab3c5" font-size="10">constructor(s)</text>
+
+            <line x1="220" y1="68" x2="85" y2="150" stroke="#666" stroke-width="2" marker-end="url(#ar)"/>
+            <line x1="240" y1="68" x2="240" y2="150" stroke="#666" stroke-width="2" marker-end="url(#ar)"/>
+            <line x1="260" y1="68" x2="395" y2="150" stroke="#666" stroke-width="2" marker-end="url(#ar)"/>
+            <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker></defs>
+          </svg>
+          <p class="muted" style="font-size:.85rem">La même instance est prêtée aux trois composants → ils partagent les mêmes données.</p>
+        </div>
+
+        <h2 id="singleton">5. Le singleton : une seule instance partagée</h2>
+        <p>Un <strong>singleton</strong>, c'est une classe dont il n'existe qu'<strong>une seule instance</strong> vivante. Avec <code>providedIn: 'root'</code>, ton service est un singleton.</p>
+        <div class="callout tip"><span class="ico">🎯</span><div><strong>Conséquence super utile :</strong> si <code>PanierComponent</code> ajoute un produit dans le service, <code>HeaderComponent</code> verra le même panier. C'est ainsi qu'on <strong>partage un état</strong> entre composants qui ne sont pas parent/enfant.</div></div>
+
+        <h2 id="rxjs">6. Observables & RxJS (les bases)</h2>
+        <p>Les services font souvent des opérations <strong>asynchrones</strong> (ex: appel réseau). Le résultat n'arrive pas tout de suite. Angular utilise les <strong>Observables</strong> (librairie RxJS) pour gérer ces flux de données dans le temps.</p>
+        <div class="callout analogy"><span class="ico">📰</span><div><strong>Analogie :</strong> un Observable, c'est un <strong>abonnement à un journal</strong>. Tu t'abonnes (<code>subscribe</code>), et à chaque nouveau numéro (chaque valeur émise), on te le livre. Tant que tu es abonné, tu reçois les mises à jour.</div></div>
+        <div class="code-block">
+<pre class="language-typescript"><code>// Le service retourne un Observable
+getProduits(): Observable&lt;Produit[]&gt; {
+  return this.http.get&lt;Produit[]&gt;('http://localhost:3000/produits');
+}
+
+// Le composant s'abonne pour recevoir les données
+ngOnInit() {
+  this.produitService.getProduits().subscribe(data =&gt; {
+    this.produits = data;   // 👈 exécuté quand les données arrivent
+  });
+}</code></pre>
+        </div>
+        <div class="callout info"><span class="ico">💡</span><div>Alternative élégante : le pipe <code>async</code> dans le template (<code>{{ produits$ | async }}</code>) s'abonne et se désabonne tout seul. Pratique et sans fuite mémoire.</div></div>
+
+        <h2 id="erreurs">7. Erreurs fréquentes 🚑</h2>
+        <div class="acc"><div class="acc-head"><span>❌ « No provider for ProduitService »</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Le service n'est pas fourni. Vérifie <code>@Injectable({ providedIn: 'root' })</code>, ou ajoute-le aux providers.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ Les données ne se partagent pas entre composants</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Tu as sans doute fait <code>new MonService()</code> quelque part, ou fourni le service au niveau d'un composant (instance locale) au lieu de <code>root</code>.</p></div></div></div>
+        <div class="acc"><div class="acc-head"><span>❌ Mon <code>subscribe</code> ne renvoie rien</span><span class="chev">›</span></div><div class="acc-body"><div class="acc-body-inner"><p>Sans <code>.subscribe()</code> (ou pipe async), un Observable HTTP <strong>ne se déclenche pas</strong>. Il est « froid » jusqu'à l'abonnement.</p></div></div></div>
+
+        <h2 id="examen">8. Astuces examen 🎓</h2>
+        <div class="callout exam"><span class="ico">📌</span><div><ul style="margin:0">
+          <li>Service = logique réutilisable, marqué <code>@Injectable</code>.</li>
+          <li><code>providedIn: 'root'</code> = <strong>singleton</strong> partagé dans toute l'app.</li>
+          <li>Injection via le <strong>constructeur</strong>, jamais <code>new</code>.</li>
+          <li>Le service est l'endroit des appels HTTP et de la logique.</li>
+          <li>Observable = flux asynchrone ; on lit avec <code>.subscribe()</code> ou pipe <code>async</code>.</li>
+          <li>CLI : <code>ng g s services/nom</code>.</li>
+        </ul></div></div>
+
+        <h2 id="resume">9. Mini-résumé ✅</h2>
+        <div class="card">
+          <p>💉 Un service centralise la logique ; <code>@Injectable</code> le rend injectable.</p>
+          <p>🏭 <code>providedIn:'root'</code> = une instance unique (singleton) partagée.</p>
+          <p>🔌 Injection par le constructeur, gérée par Angular.</p>
+          <p>📡 Observables (RxJS) pour les données asynchrones.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3 style="margin-bottom:10px">✍️ Mes notes</h3>
+          <textarea class="notes-area" data-note="ch05" placeholder="Note ici…"></textarea>
+          <div class="save-hint">Sauvegarde automatique</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap">
+          <button class="btn btn-primary" id="markRead" data-chapter="services">✅ Marquer comme lu</button>
+          <a href="../qcm/qcm.html" class="btn btn-ghost">🎯 QCM</a>
+        </div>
+
+        <div class="chap-nav">
+          <a href="04-pipes.html"><div class="dir">← Précédent</div><div class="ttl">Pipes</div></a>
+          <a href="06-http-crud.html" class="next"><div class="dir">Suivant →</div><div class="ttl">HTTP, JSON-server & CRUD</div></a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="container"><p class="muted">Angular<b style="color:var(--ng-red)">Learn</b> · Chapitre 5 — Services & DI</p><a href="../index.html" class="muted">↑ Accueil</a></div></footer>
+  <div class="search-modal" id="searchModal"><div class="search-box"><input type="text" id="searchInput" placeholder="Rechercher…" autocomplete="off"><div class="search-results" id="searchResults"></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/simulators.js"></script>
+</body>
+</html>

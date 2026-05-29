@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angular Learn — Apprendre Angular facilement</title>
+  <meta name="description" content="Plateforme moderne et interactive pour apprendre Angular : composants, routing, formulaires, pipes, services, HTTP/CRUD. QCM, exercices, simulateurs et fiches de révision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🅰️</text></svg>">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <svg class="shield" viewBox="0 0 24 26" fill="none"><path d="M12 0L0 4l1.8 15.7L12 26l10.2-6.3L24 4 12 0z" fill="#dd0031"/><path d="M12 0v26l10.2-6.3L24 4 12 0z" fill="#c3002f"/><path d="M12 4.5L5.5 19h2.4l1.3-3.3h5.6L16.1 19h2.4L12 4.5zm1.9 9.2h-3.8L12 9.2l1.9 4.5z" fill="#fff"/></svg>
+        Angular<b>Learn</b>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Accueil</a>
+        <a href="chapters/01-composants.html">Chapitres</a>
+        <a href="qcm/qcm.html">QCM</a>
+        <a href="exercices/exercices.html">Exercices</a>
+        <a href="revision/projets.html">Projets</a>
+        <a href="revision/fiches.html">Fiches</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchTrigger" title="Rechercher (Ctrl+K)">🔍</button>
+        <button class="icon-btn" id="themeToggle" title="Thème (t)">☀️</button>
+        <button class="icon-btn burger" id="burger" title="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow reveal">🚀 Cours interactif · Université ISET</span>
+        <h1 class="reveal d1">Apprends <span class="text-grad">Angular</span> vraiment, pas par cœur.</h1>
+        <p class="lead muted reveal d2">Composants, routing, formulaires, pipes, services et CRUD — expliqués <strong>simplement</strong>, avec des analogies, des schémas et des simulateurs où tu manipules le code en direct. Conçu pour comprendre, pratiquer et réussir tes examens.</p>
+        <div class="hero-cta reveal d3">
+          <a href="chapters/01-composants.html" class="btn btn-primary">Commencer le cours →</a>
+          <a href="qcm/qcm.html" class="btn btn-ghost">🎯 Tester mes connaissances</a>
+        </div>
+        <div class="hero-stats reveal d4">
+          <div class="hero-stat"><div class="n">6</div><div class="l">Chapitres</div></div>
+          <div class="hero-stat"><div class="n">4</div><div class="l">Simulateurs</div></div>
+          <div class="hero-stat"><div class="n">80+</div><div class="l">Questions QCM</div></div>
+          <div class="hero-stat"><div class="n">7</div><div class="l">Mini-projets</div></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal d2">
+        <div class="float-code">
+          <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="fname">app.component.ts</span></div>
+          <div class="code-block" style="margin:0">
+<pre class="language-typescript"><code>import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  template: `&lt;h1&gt;Bonjour {{ nom }} 👋&lt;/h1&gt;`,
+})
+export class AppComponent {
+  nom = 'étudiant';   // ✨ interpolation
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== DASHBOARD ===== -->
+  <section class="section" id="dashboard">
+    <div class="container">
+      <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px">
+        <div>
+          <span class="eyebrow">📊 Ton tableau de bord</span>
+          <h2 style="margin-top:12px">Ta progression</h2>
+        </div>
+        <p class="muted" style="max-width:380px;font-size:.92rem">Tout est sauvegardé dans ton navigateur (localStorage). Aucun compte, aucune donnée envoyée. Reprends où tu t'es arrêté.</p>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:24px">
+        <div class="card stat-card reveal"><div class="ic">📚</div><div class="v" id="statChap">0/6</div><div class="lbl">Chapitres lus</div></div>
+        <div class="card stat-card reveal d1"><div class="ic">🎯</div><div class="v" id="statQuiz">0</div><div class="lbl">QCM réalisés</div></div>
+        <div class="card stat-card reveal d2"><div class="ic">⭐</div><div class="v" id="statBest">—</div><div class="lbl">Meilleur score</div></div>
+        <div class="card stat-card reveal d3"><div class="ic">🏅</div><div class="v" id="statBadges">0</div><div class="lbl">Badges</div></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <h3 style="margin-bottom:14px">Avancement global</h3>
+          <div class="progress" style="margin-bottom:8px"><span id="globalBar" style="width:0%"></span></div>
+          <p class="muted" id="globalPct" style="font-size:.9rem">0% du cours terminé</p>
+          <div id="chapProgressList" style="margin-top:16px;display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div class="card reveal d1">
+          <h3 style="margin-bottom:6px">🏅 Tes badges</h3>
+          <p class="muted" style="font-size:.9rem;margin-bottom:14px">Débloque-les en lisant, en t'entraînant et en visant le sans-faute.</p>
+          <div class="badges-row" id="badgesRow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHAPITRES ===== -->
+  <section class="section section-sm" id="chapitres">
+    <div class="container">
+      <div class="center reveal" style="margin-bottom:36px">
+        <span class="eyebrow">🧭 Le parcours</span>
+        <h2 style="margin-top:12px">6 chapitres, du composant au CRUD complet</h2>
+        <p class="muted" style="max-width:640px;margin:10px auto 0">Suis l'ordre conseillé : chaque chapitre s'appuie sur le précédent. Tu peux aussi piocher selon ce que tu révises.</p>
+      </div>
+      <div class="grid grid-3" id="chapGrid"></div>
+    </div>
+  </section>
+
+  <!-- ===== SIMULATEURS ===== -->
+  <section class="section" id="outils">
+    <div class="container">
+      <div class="center reveal" style="margin-bottom:36px">
+        <span class="eyebrow">🕹️ Apprendre en manipulant</span>
+        <h2 style="margin-top:12px">4 simulateurs interactifs</h2>
+        <p class="muted" style="max-width:640px;margin:10px auto 0">Le meilleur moyen de comprendre Angular : voir ce qui se passe quand tu cliques, tapes, valides.</p>
+      </div>
+      <div class="grid grid-2">
+        <a href="chapters/02-routing.html#sim" class="card card-hover reveal"><div class="chap-icon" style="margin-bottom:12px">🧭</div><h3>Simulateur de Routing</h3><p class="muted">Clique sur des liens, regarde le <code>router-outlet</code> changer de composant sans recharger la page. Teste les paramètres dynamiques.</p></a>
+        <a href="chapters/03-forms.html#sim" class="card card-hover reveal d1"><div class="chap-icon" style="margin-bottom:12px">✅</div><h3>Simulateur de Validation</h3><p class="muted">Tape dans des champs et observe en direct les états <code>touched</code>, <code>dirty</code>, <code>valid</code> et les messages d'erreur.</p></a>
+        <a href="chapters/04-pipes.html#playground" class="card card-hover reveal d2"><div class="chap-icon" style="margin-bottom:12px">🔧</div><h3>Pipe Playground</h3><p class="muted">Saisis une valeur, empile des pipes (date, currency, uppercase…) et vois la transformation se faire en temps réel.</p></a>
+        <a href="chapters/06-http-crud.html#sim" class="card card-hover reveal d3"><div class="chap-icon" style="margin-bottom:12px">🌐</div><h3>Simulation CRUD</h3><p class="muted">GET, POST, PUT, DELETE sur une mini-base en mémoire, avec le flux requête → réponse animé comme json-server.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA RÉVISION ===== -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="card reveal" style="background:linear-gradient(120deg, rgba(221,0,49,.12), rgba(139,92,246,.1));text-align:center;padding:48px 26px">
+        <h2>Examen bientôt ? 😅</h2>
+        <p class="muted" style="max-width:560px;margin:12px auto 22px">Va droit au but avec la fiche <strong>« Dernière heure avant l'examen »</strong> : syntaxes clés, pièges fréquents et différences à connaître par cœur.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="revision/fiches.html" class="btn btn-primary">📋 Fiches de révision</a>
+          <a href="exercices/exercices.html" class="btn btn-ghost">✍️ S'entraîner sur des exercices</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <div class="brand" style="margin-bottom:6px">Angular<b>Learn</b></div>
+        <p class="muted">Plateforme pédagogique d'après le cours MDW22 — ISET. Fait avec ❤️ pour les étudiants.</p>
+      </div>
+      <div class="footer-links">
+        <a href="chapters/01-composants.html">Chapitres</a>
+        <a href="qcm/qcm.html">QCM</a>
+        <a href="exercices/exercices.html">Exercices</a>
+        <a href="revision/fiches.html">Fiches</a>
+        <a href="revision/projets.html">Projets</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== RECHERCHE ===== -->
+  <div class="search-modal" id="searchModal">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Rechercher un chapitre, un outil, une notion…  (Échap pour fermer)" autocomplete="off">
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+  /* Dashboard d'accueil — données issues de window.NGL.CHAPTERS (statiques). */
+  (function () {
+    document.addEventListener('DOMContentLoaded', function () {
+      var LS = window.NGL.LS, CH = window.NGL.CHAPTERS, prog = window.NGL.getProgress();
+      var done = CH.filter(function (c) { return prog[c.id]; }).length;
+
+      var descs = {
+        composants: "La brique de base d'Angular. Selector, template, @Input/@Output, data binding et directives.",
+        routing: "Naviguer entre les pages sans recharger : routes, routerLink, router-outlet, paramètres.",
+        forms: "Saisir et valider des données : template-driven, reactive forms, FormGroup, Validators.",
+        pipes: "Transformer l'affichage : date, currency, uppercase… et créer ses propres pipes.",
+        services: "Partager la logique et les données entre composants grâce à l'injection de dépendances.",
+        http: "Dialoguer avec une API REST / json-server : GET, POST, PUT, DELETE et Observables."
+      };
+
+      var gridHtml = '';
+      CH.forEach(function (c, i) {
+        var isDone = !!prog[c.id];
+        gridHtml += '<a href="' + c.file + '" class="card card-hover chap-card reveal d' + (i % 4) + '">' +
+          '<div class="chap-bar"></div>' +
+          '<div class="chap-top"><div class="chap-icon">' + c.icon + '</div>' +
+            '<button class="fav-btn" data-fav="chap_' + c.id + '" title="Favori">★</button></div>' +
+          '<span class="chap-num">CHAPITRE ' + c.num + '</span>' +
+          '<h3>' + c.title + '</h3>' +
+          '<p>' + descs[c.id] + '</p>' +
+          '<div class="chap-meta">' + (isDone ? '<span class="done">✓ Terminé</span>' : '<span>À lire</span>') + '</div>' +
+          '</a>';
+      });
+      document.getElementById('chapGrid').innerHTML = gridHtml;
+
+      document.getElementById('statChap').textContent = done + '/6';
+      document.getElementById('statQuiz').textContent = LS.get('quizDone', 0) || 0;
+      var best = LS.get('bestScore', null);
+      document.getElementById('statBest').textContent = best === null ? '—' : best + '%';
+      var badges = LS.get('badges', {}) || {};
+      document.getElementById('statBadges').textContent = Object.keys(badges).filter(function (k) { return badges[k]; }).length;
+
+      var pct = Math.round(done / 6 * 100);
+      document.getElementById('globalBar').style.width = pct + '%';
+      document.getElementById('globalPct').textContent = pct + '% du cours terminé';
+
+      var listHtml = '';
+      CH.forEach(function (c) {
+        var d = !!prog[c.id];
+        listHtml += '<div style="display:flex;align-items:center;gap:10px;font-size:.9rem">' +
+          '<span style="width:22px">' + (d ? '✅' : '⬜') + '</span>' +
+          '<a href="' + c.file + '" style="flex:1;color:var(--text-soft)">' + c.title + '</a>' +
+          (d ? '<span class="badge green">lu</span>' : '<span class="badge gray">—</span>') + '</div>';
+      });
+      document.getElementById('chapProgressList').innerHTML = listHtml;
+
+      window.NGL.renderBadges();
+      document.querySelectorAll('#chapGrid .reveal').forEach(function (e) { e.classList.add('in'); });
+
+      var favs = LS.get('favs', {}) || {};
+      document.querySelectorAll('#chapGrid .fav-btn').forEach(function (b) {
+        var k = b.dataset.fav; if (favs[k]) b.classList.add('on');
+        b.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var f = LS.get('favs', {}) || {}; f[k] = !f[k]; LS.set('favs', f);
+          b.classList.toggle('on', f[k]); window.NGL.toast(f[k] ? 'Ajouté aux favoris ⭐' : 'Retiré des favoris');
+        });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
